@@ -1,0 +1,42 @@
+FOOD PLANT EXPERIMENT DESIGN DOCUMENT
+
+Business question
+Does the proposed process change improve frozen-food production yield without increasing wastage, quality rejection, downtime, or safety risk?
+
+Hypothesis
+H0: Mean process yield is equal between treatment and control.
+H1: Mean process yield is higher in treatment than control.
+For confirmatory inference, use a two-sided alpha of 0.05 and report two-sided 95% confidence intervals.
+
+Primary metric
+Process yield (%) = good output weight (kg) / raw input weight (kg) × 100, measured per eligible batch. The metric definition, treatment exposure window, and batch eligibility rules must be frozen before randomization.
+
+Guardrails
+1. Wastage percentage: must not worsen by more than a pre-agreed 0.10 percentage points.
+2. Quality rejection rate: must not worsen by more than a pre-agreed 0.10 percentage points.
+3. Downtime minutes per batch and food-safety / critical-defect rates: no material deterioration; any critical safety breach triggers immediate review/stop.
+The non-inferiority margins must be approved by Operations and Quality before launch.
+
+Randomization and execution
+Randomize eligible batches 1:1 to treatment/control within production-line × shift strata. Use a reproducible random seed and retain assignment logs. Avoid assigning adjacent batches differently if the intervention physically spills across batches; in that case randomize machine-day or production runs and power the study for clustering. Keep operators, recipes, suppliers, and maintenance rules as stable as possible. Record deviations and analyze by intention-to-treat.
+
+Power and duration
+Assumptions: baseline standard deviation = 2.8 percentage points; minimum detectable effect = +0.45 percentage points; two-sided alpha = 0.05; power = 80%. The attached script calculates required n per arm using a two-sample t-test power calculation. Duration = total required batches / eligible batches per day (assumed 1,000/day). Inflate n for clustering, attrition, and operational downtime before approving the final schedule.
+
+Data quality
+Standardize supplier aliases; convert grams to kilograms; retain original raw fields; flag missing moisture and assess missingness by shift. Do not automatically treat night-shift missing moisture as random. Use a pre-specified imputation strategy for covariate adjustment and run sensitivity checks. Never impute the primary outcome.
+
+Analysis plan
+- Validate 1:1 sample ratio (chi-square SRM test).
+- Assess balance using standardized mean differences for baseline yield, line, shift, and supplier.
+- Estimate treatment-minus-control differences for yield and guardrails with Welch tests and bootstrap/t-based 95% CIs.
+- Report intention-to-treat as primary.
+- Estimate line, shift, and supplier segments with CIs; label them exploratory and account for multiple comparisons before making subgroup claims.
+- Apply CUPED/regression adjustment using genuinely pre-treatment yield and pre-specified covariates. Compare standard errors and estimated duration savings.
+- For the historical non-randomized rollout, use difference-in-differences against a comparable untreated region; plot pre-trends, test differential pre-trend slopes, use placebo dates and sensitivity checks.
+
+Decision rule
+GO only if the primary yield effect is practically meaningful and its confidence interval supports improvement, guardrails remain within approved limits, randomization is valid, and no safety concern exists. NO-GO if yield worsens or a critical guardrail fails. EXTEND / INVESTIGATE if confidence intervals are inconclusive, SRM is present, data quality is weak, or assumptions are not credible.
+
+Known threats to validity
+Seasonality, changing product mix, supplier composition, operator learning, machine maintenance, spillovers, treatment non-compliance, selective missingness, measurement changes, concurrent initiatives, regression to the mean, and non-parallel regional trends.
