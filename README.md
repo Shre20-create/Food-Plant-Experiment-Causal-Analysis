@@ -35,3 +35,17 @@ A non-significant pre-trend test does not prove parallel trends. Use a plot, mul
 - `outputs/difference_in_differences.csv`
 - `outputs/did_trends.png`
 - `outputs/one_page_decision_memo.txt`
+
+  ## Project Visualizations
+
+### Production Analysis
+![Production Analysis](media/production_analysis.png)
+
+### Yield Comparison
+![Yield Comparison](media/yield_comparison.png)
+
+### Wastage Analysis
+![Wastage Analysis](media/wastage_analysis.png)
+
+### Causal Impact
+![Causal Impact](media/causal_impact.png)
